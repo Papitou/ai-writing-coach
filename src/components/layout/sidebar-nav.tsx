@@ -7,9 +7,19 @@ import {
 } from '@/components/ui/sidebar';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { ImageIcon, Mail, FileTextIcon } from 'lucide-react';
+import { ImageIcon, Mail, FileTextIcon, Info, Home } from 'lucide-react';
 
 const links = [
+  {
+    href: '/',
+    label: 'Home',
+    icon: <Home />,
+  },
+  {
+    href: '/text-improve',
+    label: 'Text Improve',
+    icon: <FileTextIcon />,
+  },
   {
     href: '/image-to-post',
     label: 'Image to Post',
@@ -20,10 +30,10 @@ const links = [
     label: 'Audio to Email',
     icon: <Mail />,
   },
-  {
-    href: '/text-improve',
-    label: 'Text Improve',
-    icon: <FileTextIcon />,
+    {
+    href: '/about',
+    label: 'About',
+    icon: <Info />,
   },
 ];
 
@@ -36,7 +46,7 @@ export function SidebarNav() {
         <SidebarMenuItem key={link.href}>
           <Link href={link.href} passHref legacyBehavior>
             <SidebarMenuButton
-              isActive={pathname.startsWith(link.href)}
+              isActive={pathname === link.href}
               tooltip={link.label}
             >
               {link.icon}

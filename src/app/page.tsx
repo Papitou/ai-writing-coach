@@ -6,24 +6,43 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { ArrowRight, ImageIcon, Mail, FileTextIcon } from 'lucide-react';
+import { ArrowRight, ImageIcon, Mail, FileTextIcon, Home } from 'lucide-react';
 import Link from 'next/link';
 
-export default function Home() {
+const features = [
+    {
+        href: '/text-improve',
+        icon: <FileTextIcon className="size-6 text-primary" />,
+        title: 'Improve Text',
+        description: 'Refine and enhance your writing. Correct grammar, improve style, and get vocabulary suggestions.'
+    },
+    {
+        href: '/image-to-post',
+        icon: <ImageIcon className="size-6 text-primary" />,
+        title: 'Image to Post',
+        description: 'Generate social media posts from images using AI to understand context and suggest captions.'
+    },
+    {
+        href: '/audio-to-email',
+        icon: <Mail className="size-6 text-primary" />,
+        title: 'Audio to Email',
+        description: 'Transcribe audio recordings into email drafts, summarizing content and suggesting subject lines.'
+    }
+];
+
+export default function HomePage() {
   return (
     <div className="container mx-auto">
       <section className="text-center py-16 md:py-24">
         <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight">
-          AI Writing Studio
+          AI Writing Coach
         </h1>
         <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-          Your multimodal AI writing coach. Generate social media posts from
-          images, draft emails from audio, and improve your text with a single
-          click.
+          Improve your texts, transform your ideas into posts, and your words into emails thanks to Chrome's built-in AI.
         </p>
-        <div className="mt-8 flex justify-center gap-4">
+         <div className="mt-8 flex justify-center gap-4">
           <Button asChild size="lg">
-            <Link href="/image-to-post">
+            <Link href="/text-improve">
               Get Started <ArrowRight className="ml-2" />
             </Link>
           </Button>
@@ -31,54 +50,25 @@ export default function Home() {
       </section>
 
       <section className="grid md:grid-cols-3 gap-6 lg:gap-8">
-        <Card className="hover:shadow-lg transition-shadow">
-          <CardHeader>
-            <div className="flex items-center gap-4">
-              <div className="p-3 bg-primary/10 rounded-lg">
-                <ImageIcon className="size-6 text-primary" />
-              </div>
-              <CardTitle className="font-headline">Image to Post</CardTitle>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <CardDescription>
-              Generate social media posts from uploaded images using AI to
-              understand context and suggest relevant captions and hashtags.
-            </CardDescription>
-          </CardContent>
-        </Card>
-        <Card className="hover:shadow-lg transition-shadow">
-          <CardHeader>
-            <div className="flex items-center gap-4">
-              <div className="p-3 bg-primary/10 rounded-lg">
-                <Mail className="size-6 text-primary" />
-              </div>
-              <CardTitle className="font-headline">Audio to Email</CardTitle>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <CardDescription>
-              Transcribe audio recordings into email drafts, summarizing the
-              content and suggesting subject lines using AI summarization.
-            </CardDescription>
-          </CardContent>
-        </Card>
-        <Card className="hover:shadow-lg transition-shadow">
-          <CardHeader>
-            <div className="flex items-center gap-4">
-              <div className="p-3 bg-primary/10 rounded-lg">
-                <FileTextIcon className="size-6 text-primary" />
-              </div>
-              <CardTitle className="font-headline">Text Improve</CardTitle>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <CardDescription>
-              Refine and enhance your writing. Correct grammar, improve style,
-              and get vocabulary suggestions from a large language model.
-            </CardDescription>
-          </CardContent>
-        </Card>
+        {features.map((feature) => (
+            <Link href={feature.href} key={feature.href} className="block hover:no-underline">
+                <Card className="h-full hover:shadow-lg transition-shadow">
+                    <CardHeader>
+                        <div className="flex items-center gap-4">
+                        <div className="p-3 bg-primary/10 rounded-lg">
+                            {feature.icon}
+                        </div>
+                        <CardTitle className="font-headline">{feature.title}</CardTitle>
+                        </div>
+                    </CardHeader>
+                    <CardContent>
+                        <CardDescription>
+                            {feature.description}
+                        </CardDescription>
+                    </CardContent>
+                </Card>
+            </Link>
+        ))}
       </section>
     </div>
   );
