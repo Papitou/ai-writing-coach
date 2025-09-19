@@ -22,17 +22,18 @@ declare global {
  * Génère des publications pour les réseaux sociaux à partir d'une image.
  *
  * @param imageBlob Le Blob de l'image à analyser.
+ * @param instruction L'instruction pour l'IA.
  * @returns Une promesse qui se résout avec un tableau de publications ou un message d'erreur.
  */
 export async function imageToPost(
-  imageBlob: Blob
+  imageBlob: Blob,
+  instruction: string,
 ): Promise<string[] | string> {
   
   // Étape 1 : Essayer l'API multimodale (Prompt API) si elle existe.
   // TODO: Remplacer par l'API Chrome AI "Prompt" ou équivalente lorsqu'elle sera disponible.
   if (navigator.ai && navigator.ai.prompt) {
     try {
-      const instruction = "Generate 3 alternative short posts for social media based on this image.";
       // Cet appel est un stub, car l'API n'existe pas.
       const result = await navigator.ai.prompt.generate({ image: imageBlob, instruction });
       // On s'attendrait à ce que l'API retourne un JSON ou un texte structuré.
@@ -53,9 +54,9 @@ export async function imageToPost(
     // Étape 3 : Envoyer le texte extrait à l'API Writer.
     // TODO: Remplacer par l'API Chrome AI "Writer" lorsqu'elle sera disponible.
     if (navigator.ai && navigator.ai.writer) {
-      const instruction = "Generate 3 alternative short posts for social media based on this text.";
+      const writerInstruction = "Generate 3 alternative short posts for social media based on this text.";
       // Cet appel est un stub.
-      const posts = await navigator.ai.writer.write(normalizedText, { instruction });
+      const posts = await navigator.ai.writer.write(normalizedText, { instruction: writerInstruction });
       return posts;
     } else {
       // Si l'API Writer n'existe pas, on retourne une erreur claire.

@@ -9,6 +9,14 @@ import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Loader2, Sparkles, FileTextIcon, AlertCircle } from 'lucide-react';
 import { rewriteText } from '@/core/pipelines/rewriterPipeline';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { templates } from '@/core/templates/templates';
 
 export default function TextImprovePage() {
   const [originalText, setOriginalText] = useState('');
@@ -16,6 +24,12 @@ export default function TextImprovePage() {
   const [rewrittenText, setRewrittenText] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
+
+  const handleTemplateChange = (templateKey: keyof typeof templates) => {
+    if (templateKey) {
+      setInstruction(templates[templateKey]);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -25,7 +39,11 @@ export default function TextImprovePage() {
 
     const result = await rewriteText(originalText, instruction);
 
-    if (result.startsWith('Chrome AI API not available') || result.startsWith('Processing failed') || result.startsWith('An unknown error')) {
+    if (
+      result.startsWith('Chrome AI API not available') ||
+      result.startsWith('Processing failed') ||
+      result.startsWith('An unknown error')
+    ) {
       setError(result);
     } else {
       setRewrittenText(result);
@@ -63,6 +81,23 @@ export default function TextImprovePage() {
                   required
                 />
               </div>
+
+              <div>
+                <Label htmlFor="template">Template (Optionnel)</Label>
+                <Select onValueChange={(value) => handleTemplateChange(value as keyof typeof templates)}>
+                  <SelectTrigger id="template">
+                    <SelectValue placeholder="Choisir un template" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {Object.entries(templates).map(([key, value]) => (
+                      <SelectItem key={key} value={key}>
+                        {key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
               <div>
                 <Label htmlFor="instruction">Instruction</Label>
                 <Input

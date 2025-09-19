@@ -9,6 +9,7 @@ import { Mic, MicOff, Loader2, Sparkles, AlertCircle, Mail, Copy } from 'lucide-
 import { audioToEmail } from '@/core/pipelines/audioToEmailPipeline';
 import { handleAIError } from '@/utils/errorHandler';
 import { useToast } from '@/hooks/use-toast';
+import { templates } from '@/core/templates/templates';
 
 // Déclare les propriétés `ai` sur l'objet `navigator` et `window` pour TypeScript.
 declare global {
@@ -144,7 +145,9 @@ export default function AudioToEmailPage() {
       }
 
       // Étape 2 : Transformer la transcription en email
-      const result = await audioToEmail(textToProcess);
+      // Utilisation d'une instruction générique pour la transformation en email.
+      const instruction = "Transform this into a professional email format. Include a relevant subject line, a proper salutation, structure the body, and a closing.";
+      const result = await audioToEmail(textToProcess, instruction);
       
       if (result.startsWith('Chrome AI API not available') || result.startsWith('Processing failed') || result.startsWith('An unknown error')) {
           setError(result);

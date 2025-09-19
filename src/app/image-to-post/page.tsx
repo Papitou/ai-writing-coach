@@ -1,14 +1,14 @@
 // src/app/image-to-post/page.tsx
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle,
-  CardDescription
+  CardDescription,
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -16,6 +16,14 @@ import Image from 'next/image';
 import { ImageIcon, Loader2, Sparkles, AlertCircle } from 'lucide-react';
 import { imageToPost } from '@/core/pipelines/imageToPostPipeline';
 import { handleAIError } from '@/utils/errorHandler';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { getSuggestedToneAndLength } from '@/core/context/contextManager';
 
 export default function ImageToPostPage() {
   const [imageFile, setImageFile] = useState<File | null>(null);
@@ -23,6 +31,24 @@ export default function ImageToPostPage() {
   const [generatedPosts, setGeneratedPosts] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
+  const [instruction, setInstruction] = useState(
+    'Generate a LinkedIn post about this image'
+  );
+  const [context, setContext] = useState('linkedin');
+
+  useEffect(() => {
+    // Simulating URL detection for context
+    const url =
+      context === 'linkedin'
+        ? 'https://www.linkedin.com'
+        : 'https://twitter.com';
+    const { tone, length } = getSuggestedToneAndLength(url);
+    setInstruction(
+      `Generate a ${length}, ${tone} post for ${
+        context.charAt(0).toUpperCase() + context.slice(1)
+      } based on this image`
+    );
+  }, [context]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -40,11 +66,11 @@ export default function ImageToPostPage() {
       setImageFile(null);
     }
   };
-  
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!imageFile) {
-      setError("Please upload an image first.");
+      setError('Please upload an image first.');
       return;
     }
 
@@ -52,16 +78,18 @@ export default function ImageToPostPage() {
     setError('');
     setGeneratedPosts([]);
 
-    const result = await imageToPost(imageFile);
+    const result = await imageToPost(imageFile, instruction);
 
-    // L'API étant un stub, elle retournera toujours un message d'erreur.
-    // On vérifie le type de retour pour s'assurer que ce n'est pas un succès inattendu.
     if (typeof result === 'string') {
-       setError(result);
+      setError(result);
+    } else if (Array.isArray(result)) {
+      setGeneratedPosts(result);
     } else {
-       // Dans un cas réel, result serait un tableau de strings.
-       // setGeneratedPosts(result);
-       setError(handleAIError(new Error("The API returned an unexpected successful result for a stubbed function.")));
+      setError(
+        handleAIError(
+          new Error('The API returned an unexpected result.')
+        )
+      );
     }
 
     setIsLoading(false);
@@ -83,7 +111,7 @@ export default function ImageToPostPage() {
           <CardHeader>
             <CardTitle className="font-headline">Upload Image</CardTitle>
             <CardDescription>
-              Select an image to generate a social media post.
+              Select an image and a style to generate social media posts.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -100,6 +128,23 @@ export default function ImageToPostPage() {
                     onChange={handleFileChange}
                   />
                 </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="style">Style</Label>
+                  <Select
+                    value={context}
+                    onValueChange={setContext}
+                  >
+                    <SelectTrigger id="style">
+                      <SelectValue placeholder="Select a style" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="linkedin">LinkedIn Style</SelectItem>
+                      <SelectItem value="twitter">Twitter Style</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
                 {preview && (
                   <div className="relative aspect-video w-full overflow-hidden rounded-lg border">
                     <Image
@@ -111,7 +156,11 @@ export default function ImageToPostPage() {
                   </div>
                 )}
               </div>
-              <Button type="submit" disabled={isLoading || !imageFile} className="mt-4 w-full">
+              <Button
+                type="submit"
+                disabled={isLoading || !imageFile}
+                className="mt-4 w-full"
+              >
                 {isLoading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -129,15 +178,17 @@ export default function ImageToPostPage() {
         </Card>
 
         <div className="space-y-6">
-          <h2 className="font-headline text-2xl font-semibold">Generated Posts</h2>
+          <h2 className="font-headline text-2xl font-semibold">
+            Generated Posts
+          </h2>
           {isLoading && (
-              <div className="flex flex-col items-center justify-center h-full min-h-[300px] border-dashed rounded-lg text-muted-foreground">
-                <Loader2 className="size-8 animate-spin" />
-                <p className="mt-4">AI is analyzing the image...</p>
-              </div>
+            <div className="flex flex-col items-center justify-center h-full min-h-[300px] border-dashed rounded-lg text-muted-foreground">
+              <Loader2 className="size-8 animate-spin" />
+              <p className="mt-4">AI is analyzing the image...</p>
+            </div>
           )}
           {error && (
-             <div className="flex flex-col items-center justify-center h-full min-h-[300px] text-destructive">
+            <div className="flex flex-col items-center justify-center h-full min-h-[300px] text-destructive">
               <AlertCircle className="size-8" />
               <p className="mt-4 text-center">{error}</p>
             </div>

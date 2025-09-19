@@ -18,10 +18,12 @@ declare global {
  * Transforme un texte transcrit en un brouillon d'e-mail professionnel.
  *
  * @param transcribedText Le texte brut issu de la transcription vocale.
+ * @param instruction L'instruction pour l'IA (ex: "Transform this into a professional email").
  * @returns Une promesse qui se résout avec le brouillon de l'e-mail formaté ou un message d'erreur.
  */
 export async function audioToEmail(
-  transcribedText: string
+  transcribedText: string,
+  instruction: string
 ): Promise<string> {
   // Étape 1: Vérifier si l'API Rewriter est disponible.
   if (!navigator.ai || !navigator.ai.rewriter) {
@@ -32,17 +34,14 @@ export async function audioToEmail(
     // Étape 2 : Normaliser le texte transcrit avant de l'envoyer à l'API.
     const normalizedText = normalizeText(transcribedText);
 
-    // Étape 3 : Définir l'instruction pour l'IA.
-    const instruction = `"Transform this into a professional email format. Include a relevant subject line, a proper salutation, structure the body, and a closing."`;
-
-    // Étape 4 : Appeler l'API Chrome Rewriter pour transformer le texte en e-mail.
+    // Étape 3 : Appeler l'API Chrome Rewriter pour transformer le texte en e-mail.
     const result = await navigator.ai.rewriter.rewrite(normalizedText, {
       instruction,
     });
 
     return result;
   } catch (error) {
-    // Étape 5 : Gérer les erreurs potentielles.
+    // Étape 4 : Gérer les erreurs potentielles.
     return handleAIError(error);
   }
 }
