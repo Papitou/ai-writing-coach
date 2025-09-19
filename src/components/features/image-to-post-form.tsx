@@ -43,6 +43,11 @@ function SubmitButton() {
   );
 }
 
+/**
+ * @deprecated This component is no longer used in the /image-to-post page.
+ * It is kept for potential future use or reference.
+ * The new implementation is directly in /src/app/image-to-post/page.tsx
+ */
 export function ImageToPostForm() {
   const [state, formAction] = useFormState(imageToPostAction, initialState);
   const [preview, setPreview] = useState<string | null>(null);

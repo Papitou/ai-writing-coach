@@ -19,6 +19,8 @@ const imageSchema = z
     'File must be an image.'
   );
 
+// This action is no longer used by the image-to-post page, but we keep it
+// to avoid breaking other parts of the app that might depend on it.
 export const imageToPostAction = async (prevState: any, formData: FormData) => {
   const validatedFields = imageSchema.safeParse(formData.get('image'));
 
