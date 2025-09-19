@@ -33,11 +33,11 @@ function SubmitButton() {
       {pending ? (
         <>
           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-          Improving...
+          Amélioration en cours...
         </>
       ) : (
         <>
-          Improve Text
+          Améliorer le texte
           <Sparkles className="ml-2 h-4 w-4" />
         </>
       )}
@@ -54,7 +54,7 @@ export function TextImproveForm() {
     if (state.message && state.message !== 'Success') {
       toast({
         variant: 'destructive',
-        title: 'Error',
+        title: 'Erreur',
         description: state.message,
       });
     }
@@ -62,7 +62,7 @@ export function TextImproveForm() {
 
   const handleCopy = (text: string) => {
     navigator.clipboard.writeText(text);
-    toast({ title: 'Copied to clipboard!' });
+    toast({ title: 'Copié dans le presse-papiers !' });
   };
 
   return (
@@ -71,14 +71,15 @@ export function TextImproveForm() {
         <Card>
           <CardContent className="p-6">
             <Label htmlFor="text" className="font-headline text-lg">
-              Your Text
+              Votre Texte
             </Label>
             <Textarea
               id="text"
               name="text"
-              placeholder="Paste your text here..."
+              placeholder="Collez votre texte ici..."
               className="mt-2 h-64"
               required
+              aria-label="Votre Texte"
             />
           </CardContent>
         </Card>
@@ -95,7 +96,7 @@ export function TextImproveForm() {
                   htmlFor="improved-text"
                   className="font-headline text-lg"
                 >
-                  Improved Text
+                  Texte Amélioré
                 </Label>
                 {state.data?.improvedText && (
                   <Button
@@ -103,6 +104,7 @@ export function TextImproveForm() {
                     size="icon"
                     type="button"
                     onClick={() => handleCopy(state.data!.improvedText)}
+                    aria-label="Copier le texte amélioré"
                   >
                     <Copy className="size-4" />
                   </Button>
@@ -114,12 +116,13 @@ export function TextImproveForm() {
                   readOnly
                   value={state.data.improvedText}
                   className="h-64 bg-background"
+                  aria-label="Texte Amélioré"
                 />
               ) : (
                 <div className="flex flex-col items-center justify-center h-64 border-dashed border rounded-md">
                   <FileTextIcon className="size-12 text-muted-foreground" />
                   <p className="mt-4 text-muted-foreground text-center px-4">
-                    Your improved text will appear here.
+                    Votre texte amélioré apparaîtra ici.
                   </p>
                 </div>
               )}

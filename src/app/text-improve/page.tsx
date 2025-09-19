@@ -5,11 +5,10 @@ export default function TextImprovePage() {
     <div>
       <div className="mb-8 text-center">
         <h1 className="font-headline text-3xl md:text-4xl font-bold">
-          Text Improve
+          Améliorer le texte
         </h1>
         <p className="mt-2 text-muted-foreground max-w-xl mx-auto">
-          Refine your writing by correcting grammar, enhancing style, and
-          getting vocabulary suggestions.
+          Affinez votre écriture en corrigeant la grammaire, en améliorant le style et en obtenant des suggestions de vocabulaire.
         </p>
       </div>
       <TextImproveForm />
