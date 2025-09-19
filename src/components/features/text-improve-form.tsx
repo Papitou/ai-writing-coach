@@ -45,6 +45,11 @@ function SubmitButton() {
   );
 }
 
+/**
+ * @deprecated This component is no longer used in the /text-improve page.
+ * It is kept for potential future use or reference.
+ * The new implementation is directly in /src/app/text-improve/page.tsx
+ */
 export function TextImproveForm() {
   const [state, formAction] = useFormState(textImproveAction, initialState);
   const { toast } = useToast();

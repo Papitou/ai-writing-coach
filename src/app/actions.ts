@@ -83,6 +83,8 @@ const textImproveSchema = z.object({
   text: z.string().min(10, 'Text must be at least 10 characters long.'),
 });
 
+// This action is no longer used by the text-improve page, but we keep it
+// to avoid breaking other parts of the app that might depend on it.
 export const textImproveAction = async (prevState: any, formData: FormData) => {
   const validatedFields = textImproveSchema.safeParse({
     text: formData.get('text'),

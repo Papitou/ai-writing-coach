@@ -7,15 +7,14 @@
  */
 export function handleAIError(error: unknown): string {
   // Scénario 1: L'API n'est pas disponible dans le navigateur.
-  // Cela peut être simulé en vérifiant si `window.ai` n'existe pas.
-  if (typeof window !== 'undefined' && !(window as any).ai) {
-    return 'Chrome AI API not available. Please enable experimental features in chrome://flags';
+  if (error instanceof Error && error.message.includes('Chrome AI API not available')) {
+    return 'Chrome AI API not available. Please enable experimental features in chrome://flags.';
   }
 
   // Scénario 2: L'erreur est une instance de Error avec un message spécifique.
   if (error instanceof Error) {
-    if (error.message.includes('pending')) {
-        // Hypothèse : une erreur "pending" signifie que le traitement a échoué.
+    // Erreur de traitement générique de l'API (ex: modèle occupé, etc.)
+    if (error.message.includes('pending') || error.name === 'NotAllowedError') {
         return 'Processing failed. Please retry.';
     }
     // Pourrait être une autre erreur système.
