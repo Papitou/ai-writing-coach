@@ -14,6 +14,7 @@ import { SidebarNav } from './sidebar-nav';
 import { BookText } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { AccessibilityMenu } from '../features/accessibility-menu';
 
 export function AppLayout({ children }: { children: ReactNode }) {
   return (
@@ -43,6 +44,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
         <header className="flex h-14 items-center gap-4 border-b bg-card px-6">
           <SidebarTrigger className="md:hidden" />
           <div className="flex-1"></div>
+          <AccessibilityMenu />
         </header>
         <main className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8">
           {children}

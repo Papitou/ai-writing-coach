@@ -72,6 +72,28 @@
     --sidebar-border: 220 12% 20%;
     --sidebar-ring: 197 71% 53%;
   }
+
+  .high-contrast {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 0%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 60 95% 55%; /* High-contrast yellow */
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 80%;
+    --accent: 260 95% 65%; /* High-contrast purple */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 100% 50%; /* Bright red */
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 50%;
+    --input: 0 0% 15%;
+    --ring: 60 95% 55%;
+  }
 }
 
 @layer base {
@@ -80,5 +102,12 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  body.dyslexia-mode {
+    font-family: 'OpenDyslexic', Arial, sans-serif;
+  }
+
+  body.keyboard-nav-enabled :focus-visible {
+    @apply ring-2 ring-ring ring-offset-2 ring-offset-background;
   }
 }
